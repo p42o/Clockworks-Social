@@ -1,0 +1,12 @@
+{
+  "name": "clockworks-social-fix",
+  "version": "1.0.0",
+  "description": "Fix posts in Firestore",
+  "main": "fix-posts.js",
+  "scripts": {
+    "fix": "node fix-posts.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}

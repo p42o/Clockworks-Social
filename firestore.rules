@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthorized() {
+      return request.auth != null &&
+             request.auth.uid in ['mGiLYpxQRgSSpAO1hcKXaed6hbH3'];
+    }
+    match /{document=**} {
+      allow read, write: if isAuthorized();
+    }
+  }
+}

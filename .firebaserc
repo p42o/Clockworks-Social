@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "clockwork-social",
+    "clockwork-social": "clockwork-social"
+  },
+  "targets": {},
+  "etags": {}
+}

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clockworks - April 2026 Content Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface-raised: #1a1a1a;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(255,255,255,0.12);
+    --text: #e8e6e3;
+    --text-muted: #8a8680;
+    --text-faint: #5a5753;
+    --accent-x: #1d9bf0;
+    --accent-x-dim: rgba(29,155,240,0.12);
+    --accent-fb: #1877f2;
+    --accent-fb-dim: rgba(24,119,242,0.12);
+    --copper: #C4834A;
+    --copper-dim: rgba(196,131,74,0.15);
+    --thread-line: rgba(255,255,255,0.08);
+    --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --serif: 'DM Serif Display', Georgia, serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .logo span { color: var(--copper); }
+
+  .header-subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    padding: 0 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 99;
+  }
+
+  .tab {
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); }
+  .tab.active[data-tab="x"] { border-bottom-color: var(--accent-x); }
+  .tab.active[data-tab="facebook"] { border-bottom-color: var(--accent-fb); }
+
+  .tab-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tab-count {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-muted);
+  }
+
+  /* ── FEED CONTAINER ── */
+  .feeds { padding: 0 2rem 4rem; max-width: 680px; margin: 0 auto; }
+  .feed { display: none; }
+  .feed.active { display: block; }
+
+  /* ── DATE SEPARATOR ── */
+  .date-sep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 0 16px;
+  }
+
+  .date-sep-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .date-sep-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── X POST CARD ── */
+  .x-post {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .x-post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .x-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--copper-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--copper);
+    flex-shrink: 0;
+  }
+
+  .x-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .x-handle {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .x-time {
+    font-size: 13px;
+    color: var(--text-faint);
+    margin-left: auto;
+  }
+
+  .x-body {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    padding-left: 50px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .x-body a {
+    color: var(--accent-x);
+    text-decoration: none;
+  }
+
+  /* ── THREAD ── */
+  .thread-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-x);
+    background: var(--accent-x-dim);
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: 50px;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+
+  .thread-indicator:hover { background: rgba(29,155,240,0.2); }
+
+  .thread-indicator svg {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.2s;
+  }
+
+  .thread-indicator.open svg { transform: rotate(180deg); }
+
+  .thread-body {
+    display: none;
+    margin-left: 50px;
+    padding-left: 16px;
+    border-left: 2px solid var(--thread-line);
+    margin-top: 12px;
+  }
+
+  .thread-body.open { display: block; }
+
+  .thread-tweet {
+    padding: 10px 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    position: relative;
+  }
+
+  .thread-tweet + .thread-tweet {
+    border-top: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .thread-tweet::before {
+    content: '';
+    position: absolute;
+    left: -21px;
+    top: 18px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+
+  .thread-tweet a {
+    color: var(--accent-x);
+    text-decoration: none;
+  }
+
+  /* ── X ENGAGEMENT BAR ── */
+  .x-engagement {
+    display: flex;
+    gap: 2rem;
+    padding-left: 50px;
+    margin-top: 12px;
+  }
+
+  .x-eng-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-faint);
+    cursor: default;
+  }
+
+  .x-eng-btn svg { width: 16px; height: 16px; opacity: 0.5; }
+
+  /* ── FACEBOOK POST CARD ── */
+  .fb-post {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    animation: fadeIn 0.3s ease;
+    transition: border-color 0.2s;
+  }
+
+  .fb-post:hover { border-color: var(--border-hover); }
+
+  .fb-post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .fb-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--copper-dim), rgba(196,131,74,0.25));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--copper);
+    flex-shrink: 0;
+  }
+
+  .fb-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .fb-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .fb-meta svg { width: 12px; height: 12px; opacity: 0.5; }
+
+  .fb-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .fb-body a {
+    color: var(--accent-fb);
+    text-decoration: none;
+  }
+
+  .fb-first-comment {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .fb-comment-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--copper-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-family: var(--serif);
+    color: var(--copper);
+    flex-shrink: 0;
+  }
+
+  .fb-comment-body {
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .fb-comment-body a {
+    color: var(--accent-fb);
+    text-decoration: none;
+  }
+
+  .fb-comment-name {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  /* ── FB ENGAGEMENT BAR ── */
+  .fb-engagement {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .fb-eng-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-faint);
+    cursor: default;
+  }
+
+  .fb-eng-btn svg { width: 18px; height: 18px; opacity: 0.4; }
+
+  /* ── POST LENGTH TAG ── */
+  .length-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+
+  .length-tag.short { background: rgba(52,211,153,0.12); color: #34d399; }
+  .length-tag.medium { background: rgba(251,191,36,0.12); color: #fbbf24; }
+  .length-tag.long { background: rgba(248,113,113,0.12); color: #f87171; }
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    z-index: 50;
+  }
+
+  .scroll-top.visible { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { background: var(--copper-dim); border-color: var(--copper); color: var(--copper); }
+  .scroll-top svg { width: 20px; height: 20px; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 700px) {
+    .site-header { padding: 0 1rem; }
+    .header-subtitle { display: none; }
+    .header-stats { gap: 1rem; }
+    .tab-bar { padding: 0 1rem; }
+    .tab { padding: 12px 16px; font-size: 13px; }
+    .feeds { padding: 0 1rem 4rem; }
+    .x-body, .x-engagement, .thread-indicator { padding-left: 0; margin-left: 0; }
+    .thread-body { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <div class="logo">Clockworks<span>.</span></div>
+    <div class="header-subtitle">April 2026 Content Preview</div>
+  </div>
+  <div class="header-stats">
+    <div class="stat">
+      <div class="stat-value" id="x-count">0</div>
+      <div class="stat-label">X Posts</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="fb-count">0</div>
+      <div class="stat-label">FB Posts</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="thread-count">0</div>
+      <div class="stat-label">Threads</div>
+    </div>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <div class="tab active" data-tab="x" onclick="switchTab('x')">
+    <div class="tab-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </div>
+    X / Twitter
+    <span class="tab-count" id="x-tab-count">0</span>
+  </div>
+  <div class="tab" data-tab="facebook" onclick="switchTab('facebook')">
+    <div class="tab-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </div>
+    Facebook
+    <span class="tab-count" id="fb-tab-count">0</span>
+  </div>
+</div>
+
+<div class="feeds">
+  <div class="feed active" id="feed-x"></div>
+  <div class="feed" id="feed-facebook"></div>
+</div>
+
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</div>
+
+<script>
+// ── DATA ──
+const xData = [];
+const fbData = [];
+
+// Parse CSV helper
+function parseCSV(text) {
+  const rows = [];
+  let i = 0;
+  const len = text.length;
+
+  // Skip header line
+  while (i < len && text[i] !== '\n') i++;
+  i++;
+
+  while (i < len) {
+    const row = [];
+    while (i < len && text[i] !== '\n') {
+      if (text[i] === '"') {
+        i++;
+        let val = '';
+        while (i < len) {
+          if (text[i] === '"') {
+            if (i + 1 < len && text[i+1] === '"') {
+              val += '"';
+              i += 2;
+            } else {
+              i++;
+              break;
+            }
+          } else {
+            val += text[i];
+            i++;
+          }
+        }
+        row.push(val);
+        if (i < len && text[i] === ',') i++;
+      } else {
+        let val = '';
+        while (i < len && text[i] !== ',' && text[i] !== '\n') {
+          val += text[i];
+          i++;
+        }
+        row.push(val);
+        if (i < len && text[i] === ',') i++;
+      }
+    }
+    if (i < len) i++;
+    if (row.length >= 3) rows.push(row);
+  }
+  return rows;
+}
+
+// Format date
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+}
+
+function formatTime12(timeStr) {
+  const [h, m] = timeStr.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return `${h12}:${m.toString().padStart(2,'0')} ${ampm}`;
+}
+
+function linkify(text) {
+  return text.replace(/(mnclockworks\.com)/g, '<a href="#">$1</a>');
+}
+
+function getPostLength(text) {
+  const words = text.trim().split(/\s+/).length;
+  if (words <= 80) return 'short';
+  if (words <= 150) return 'medium';
+  return 'long';
+}
+
+// ── RENDER X FEED ──
+function renderXFeed(posts) {
+  const feed = document.getElementById('feed-x');
+  let html = '';
+  let lastDate = '';
+  let threadCount = 0;
+
+  posts.forEach((p, idx) => {
+    const [date, time, text, threads, notes] = [p[0], p[1], p[2], p[3] || '', p[4] || ''];
+    const isThread = threads.trim().length > 0;
+    if (isThread) threadCount++;
+
+    if (date !== lastDate) {
+      html += `<div class="date-sep"><div class="date-sep-line"></div><div class="date-sep-text">${formatDate(date)}</div><div class="date-sep-line"></div></div>`;
+      lastDate = date;
+    }
+
+    html += `<div class="x-post">
+      <div class="x-post-header">
+        <div class="x-avatar">C</div>
+        <div>
+          <div class="x-name">Clockworks</div>
+          <div class="x-handle">@ClockworksMN</div>
+        </div>
+        <div class="x-time">${formatTime12(time)}</div>
+      </div>
+      <div class="x-body">${linkify(text)}</div>`;
+
+    if (isThread) {
+      const tweets = threads.split('|');
+      html += `<div class="thread-indicator" onclick="toggleThread(this)" data-idx="${idx}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        Show thread (${tweets.length} tweets)
+      </div>
+      <div class="thread-body" id="thread-${idx}">`;
+      tweets.forEach(t => {
+        html += `<div class="thread-tweet">${linkify(t.trim())}</div>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `<div class="x-engagement">
+        <div class="x-eng-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <div class="x-eng-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+        <div class="x-eng-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="x-eng-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div>
+      </div>
+    </div>`;
+  });
+
+  feed.innerHTML = html;
+  document.getElementById('x-count').textContent = posts.length;
+  document.getElementById('x-tab-count').textContent = posts.length;
+  document.getElementById('thread-count').textContent = threadCount;
+}
+
+// ── RENDER FACEBOOK FEED ──
+function renderFBFeed(posts) {
+  const feed = document.getElementById('feed-facebook');
+  let html = '';
+  let lastDate = '';
+
+  posts.forEach(p => {
+    const [date, time, text, firstComment, notes] = [p[0], p[1], p[2], p[3] || '', p[4] || ''];
+    const len = getPostLength(text);
+    const lenLabel = notes.match(/(SHORT|MEDIUM|LONG)/i);
+    const lenTag = lenLabel ? lenLabel[1].toLowerCase() : len;
+
+    if (date !== lastDate) {
+      html += `<div class="date-sep"><div class="date-sep-line"></div><div class="date-sep-text">${formatDate(date)}</div><div class="date-sep-line"></div></div>`;
+      lastDate = date;
+    }
+
+    html += `<div class="fb-post">
+      <div class="fb-post-header">
+        <div class="fb-avatar">C</div>
+        <div>
+          <div class="fb-name">Clockworks - AI &amp; Automation<span class="length-tag ${lenTag}">${lenTag}</span></div>
+          <div class="fb-meta">${formatTime12(time)} &middot; <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.418 14.236c-.2.2-.494.296-.79.268-.295-.027-.564-.18-.743-.426-.537-.737-1.357-1.078-2.885-1.078s-2.348.341-2.885 1.078a1.074 1.074 0 01-.743.426 1.068 1.068 0 01-.79-.268A1.07 1.07 0 017.3 15.1c.1-.4.3-.8.5-1.1.9-1.2 2.4-1.9 4.2-1.9s3.3.7 4.2 1.9c.2.3.4.7.5 1.1a1.074 1.074 0 01-.282 1.136z"/></svg></div>
+        </div>
+      </div>
+      <div class="fb-body">${linkify(text)}</div>`;
+
+    if (firstComment.trim()) {
+      html += `<div class="fb-first-comment">
+        <div class="fb-comment-avatar">C</div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-name">Clockworks</div>
+          <a href="#">${firstComment.trim()}</a>
+        </div>
+      </div>`;
+    }
+
+    html += `<div class="fb-engagement">
+        <div class="fb-eng-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg> Like</div>
+        <div class="fb-eng-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Comment</div>
+        <div class="fb-eng-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Share</div>
+      </div>
+    </div>`;
+  });
+
+  feed.innerHTML = html;
+  document.getElementById('fb-count').textContent = posts.length;
+  document.getElementById('fb-tab-count').textContent = posts.length;
+}
+
+// ── TAB SWITCHING ──
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.querySelectorAll('.feed').forEach(f => f.classList.remove('active'));
+  document.getElementById(`feed-${tab}`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── THREAD TOGGLE ──
+function toggleThread(el) {
+  const idx = el.dataset.idx;
+  const body = document.getElementById(`thread-${idx}`);
+  el.classList.toggle('open');
+  body.classList.toggle('open');
+  const tweets = body.querySelectorAll('.thread-tweet').length;
+  el.innerHTML = el.classList.contains('open')
+    ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg> Hide thread (${tweets} tweets)`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg> Show thread (${tweets} tweets)`;
+}
+
+// ── SCROLL TO TOP ──
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ── LOAD DATA FROM CSV FILES ──
+async function loadCSV(url) {
+  const resp = await fetch(url);
+  const text = await resp.text();
+  return parseCSV(text);
+}
+
+async function init() {
+  try {
+    const xPosts = await loadCSV('april-2026-x.csv');
+    renderXFeed(xPosts);
+  } catch(e) {
+    console.warn('Could not load X CSV, using inline fallback', e);
+  }
+
+  try {
+    const fbPosts = await loadCSV('april-2026-facebook.csv');
+    renderFBFeed(fbPosts);
+  } catch(e) {
+    console.warn('Could not load FB CSV, using inline fallback', e);
+  }
+}
+
+init();
+</script>
+</body>
+</html>

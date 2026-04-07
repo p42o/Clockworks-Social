@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "platform": "facebook",
+    "scheduled_at": "2026-03-28 16:40",
+    "text": "Test",
+    "status": "failed",
+    "sending_at": "2026-03-28 16:54:59 CT",
+    "sent_at": "2026-03-28 16:54:59 CT"
+  },
+  {
+    "id": 2,
+    "platform": "x",
+    "scheduled_at": "2026-03-28 16:40",
+    "text": "test",
+    "status": "sent",
+    "sending_at": "2026-03-28 16:46:46 CT",
+    "sent_at": "2026-03-28 16:46:47 CT"
+  },
+  {
+    "id": 3,
+    "platform": "facebook",
+    "scheduled_at": "2026-03-28 18:30",
+    "text": "test",
+    "status": "sent",
+    "sending_at": "2026-03-28 18:30:38 CT",
+    "sent_at": "2026-03-28 18:30:41 CT"
+  }
+]

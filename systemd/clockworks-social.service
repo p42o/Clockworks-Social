@@ -1,0 +1,18 @@
+[Unit]
+Description=Clockworks Social Scheduler
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=park
+WorkingDirectory=/home/park/clockworks-social
+ExecStart=/home/park/clockworks-social/venv/bin/python3 scheduler.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=clockworks-social
+
+[Install]
+WantedBy=multi-user.target
